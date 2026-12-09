@@ -16,7 +16,7 @@ jobs:
       matrix:
         include:
           - architecture: x64
-            ubuntu: focal
+            ubuntu: resolute
             build: true
           - architecture: x64
             ubuntu: jammy
@@ -30,3 +30,6 @@ jobs:
     secrets:
       aws-access-key-id: ${{ secrets.APT_REPO_AWS_ACCESS_KEY_ID }}
       aws-secret-access-key: ${{ secrets.APT_REPO_AWS_SECRET_ACCESS_KEY }}
+      gpg-private-key: ${{ secrets.APT_REPO_GPG_PRIVATE_KEY }}
+      gpg-passphrase: ${{ secrets.APT_REPO_GPG_PASSPHRASE }}
+      gpg-key-fingerprint: ${{ secrets.APT_REPO_GPG_KEY_FINGERPRINT }}

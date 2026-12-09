@@ -27,11 +27,19 @@ The easiest way to include the UDP Time Sync Library in your application is to i
 
 The UDP Time Sync library is one the the FHWA (Federal Highway Administration) STOL (Saxton Transportation Operation Library) libraries built into a Debian package via CMake/CPack scripts from the [carma-builds](https://github.com/usdot-fhwa-stol/carma-builds) repository. CI (Continuous Integration) scripts also push this Debian package to a STOL Debian Package repository. To install this package you must only add this repository to `apt`.
 
+Run as root.
+
 ```shell
+apt-get update
+apt-get install -y ca-certificates curl
+# Download the STOL APT public key from the shared actions repository.
+curl -fsSL https://raw.githubusercontent.com/usdot-fhwa-stol/actions/main/add-stol-apt-repository/stol-apt-repository.gpg \
+    -o /usr/share/keyrings/stol-apt-repository.gpg &&
+chmod a+r /usr/share/keyrings/stol-apt-repository.gpg
 # Get ubuntu distribution code name. All STOL APT debian packages are pushed to S3 bucket based on distribution codename.
 . /etc/lsb-release
 # add the STOL APT repository
-echo "deb [trusted=yes] http://s3.amazonaws.com/stol-apt-repository develop ${DISTRIB_CODENAME} " > /etc/apt/sources.list.d/stol-apt-repository.list
+echo "deb [signed-by=/usr/share/keyrings/stol-apt-repository.gpg] https://s3.amazonaws.com/stol-apt-repository develop ${DISTRIB_CODENAME} " > /etc/apt/sources.list.d/stol-apt-repository.list
 apt update
 apt install carma-clock-1 udp-socket-1 udp-time-sync-1
 ```
